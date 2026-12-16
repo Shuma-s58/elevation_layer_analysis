@@ -4,17 +4,19 @@ ROS 2 Humbleのrosbag2（SQLite .db3）を3本入力して、平地と50 mm・10
 
 ## 準備
 
+準備と実行のコマンドは、`README.md` があるプロジェクトのルートで実行してください。
+
     python3 -m pip install -r requirements.txt
 
 ## 実行
 
-    python3 analyze_and_plot.py \
+    python3 script/analyze_and_plot.py \
       --road /path/to/flat_road.zip \
       --obstacle50 /path/to/obstacle_50mm.zip \
       --obstacle100 /path/to/obstacle_100mm.zip \
       --output ./comparison_results
 
-各入力はrosbagのZIP、単一の.db3、またはrosbagディレクトリを指定できます。4つのPythonファイルは同じディレクトリに配置してください。
+各入力はrosbagのZIP、単一の.db3、またはrosbagディレクトリを指定できます。
 
 主な出力は comparison_results/experiment1_experiment2_comparison.png。再集計用の road/cells.csv、obstacles/cells.csv、集計値 summary_aligned.csv も保存します。平地の点群を100フレーム、障害物の各距離を100フレーム抽出します（--samplesで変更可能）。
 
