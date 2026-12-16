@@ -4,6 +4,8 @@ ROS 2 Humbleのrosbag2（SQLite .db3）を3本入力して、平地と50 mm・10
 
 平地データの収録条件と解析設定は[Analysis_conditions.md](Analysis_conditions.md)、格子化や集計に使う数式は[how_to_analysis.md](how_to_analysis.md)、実験1の実行手順は[script_ex1/README.md](script_ex1/README.md)を参照してください。
 
+実験1の追加解析では、[MID-360のデータシートに基づく理論モデルと平地の実測点数を比較](script_ex1/README.md#mid360-model)します。
+
 ## 準備
 
 準備と実行のコマンドは、`README.md` があるプロジェクトのルートで実行してください。
