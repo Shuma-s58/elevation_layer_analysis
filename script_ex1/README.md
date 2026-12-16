@@ -9,9 +9,9 @@ ROS 2 Humbleのrosbag2（SQLite .db3）を3本入力して、平地と50 mm・10
 ## 実行
 
     python3 analyze_and_plot.py \
-      --road /path/to/flat_road.zip \
-      --obstacle50 /path/to/obstacle_50mm.zip \
-      --obstacle100 /path/to/obstacle_100mm.zip \
+      --road /path/to/normal.zip \
+      --obstacle50 /path/to/height_50mm.zip \
+      --obstacle100 /path/to/height_100mm.zip \
       --output ./comparison_results
 
 各入力はrosbagのZIP、単一の.db3、またはrosbagディレクトリを指定できます。
@@ -54,5 +54,5 @@ ROS 2 Humbleのrosbag2（SQLite .db3）を3本入力して、平地と50 mm・10
 `script_ex1` ディレクトリから次のコマンドを実行すると、基準姿勢と前後に2°ずつ傾けた場合の比較図（PNG）と集計結果（CSV）を保存します。
 
     python3 mid360_datasheet_model/compare_mid360_pitch_models_no_change.py \
-      /path/to/flat_road.zip --pitch-deg 2 \
+      /path/to/normal.zip --pitch-deg 2 \
       --output ./comparison_results/mid360_datasheet_model
