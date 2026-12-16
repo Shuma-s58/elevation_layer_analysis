@@ -10,7 +10,7 @@ ROS 2 Humbleのrosbag2（SQLite .db3）を3本入力して、平地と50 mm・10
 
 ## 実行
 
-### 実験1（ZIPから展開した版）
+### 実験1
 
     python3 script_ex1/analyze_and_plot.py \
       --road /path/to/normal.zip \
@@ -18,7 +18,7 @@ ROS 2 Humbleのrosbag2（SQLite .db3）を3本入力して、平地と50 mm・10
       --obstacle100 /path/to/height_100mm.zip \
       --output ./comparison_results/ex1
 
-### 実験2（従来版）
+### 実験2
 
     python3 script_ex2/analyze_and_plot.py \
       --road /path/to/normal.zip \
