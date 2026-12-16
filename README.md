@@ -10,15 +10,35 @@ ROS 2 Humbleのrosbag2（SQLite .db3）を3本入力して、平地と50 mm・10
 
 ## 実行
 
-    python3 script/analyze_and_plot.py \
+### 実験1（ZIPから展開した版）
+
+    python3 script_ex1/analyze_and_plot.py \
       --road /path/to/flat_road.zip \
       --obstacle50 /path/to/obstacle_50mm.zip \
       --obstacle100 /path/to/obstacle_100mm.zip \
-      --output ./comparison_results
+      --output ./comparison_results/ex1
+
+### 実験2（従来版）
+
+    python3 script_ex2/analyze_and_plot.py \
+      --road /path/to/flat_road.zip \
+      --obstacle50 /path/to/obstacle_50mm.zip \
+      --obstacle100 /path/to/obstacle_100mm.zip \
+      --output ./comparison_results/ex2
+
+### 共通の入出力
 
 各入力はrosbagのZIP、単一の.db3、またはrosbagディレクトリを指定できます。
 
-主な出力は comparison_results/experiment1_experiment2_comparison.png。再集計用の road/cells.csv、obstacles/cells.csv、集計値 summary_aligned.csv も保存します。平地の点群を100フレーム、障害物の各距離を100フレーム抽出します（--samplesで変更可能）。
+`analyze_and_plot.py` は出力先（`--output`）に次の3枚だけを保存します。
+
+- `experiment1_experiment2_comparison.png` — 平地と障害物の比較
+- `experiment1_height_saturating.png` — 平地の高低差と点数の近似曲線
+- `experiment1_points_saturating.png` — 平地の点数の近似曲線
+
+中間CSVやその他の図は一時ディレクトリに作成し、処理終了時に削除します。出力先にある同名の画像は上書きし、それ以外の既存ファイルは保持します。
+
+平地の点群を100フレーム、障害物の各距離を100フレーム抽出します（`--samples`で変更可能）。平地の20個の距離帯（0.30–2.20 m）に観測点のない帯があると近似処理がエラーになります。
 
 障害物bagはそれぞれ、LiDARから障害物前面までの距離が **0.1 → 0.3 → 0.5 → 1.0 → 1.5 → 2.0 m** の順に記録され、区間間のLiDAR受信時刻が5秒超空いている前提です（--pause-gapで変更可能）。この条件に合わない場合は時刻区間をCSVで明示します。時刻は各bagの最初の /livox/lidar メッセージからの秒数です。
 
