@@ -13,17 +13,17 @@ ROS 2 Humbleのrosbag2（SQLite .db3）を3本入力して、平地と50 mm・10
 ### 実験1（ZIPから展開した版）
 
     python3 script_ex1/analyze_and_plot.py \
-      --road /path/to/flat_road.zip \
-      --obstacle50 /path/to/obstacle_50mm.zip \
-      --obstacle100 /path/to/obstacle_100mm.zip \
+      --road /path/to/normal.zip \
+      --obstacle50 /path/to/height_50mm.zip \
+      --obstacle100 /path/to/height_100mm.zip \
       --output ./comparison_results/ex1
 
 ### 実験2（従来版）
 
     python3 script_ex2/analyze_and_plot.py \
-      --road /path/to/flat_road.zip \
-      --obstacle50 /path/to/obstacle_50mm.zip \
-      --obstacle100 /path/to/obstacle_100mm.zip \
+      --road /path/to/normal.zip \
+      --obstacle50 /path/to/height_50mm.zip \
+      --obstacle100 /path/to/height_100mm.zip \
       --output ./comparison_results/ex2
 
 ### 共通の入出力
