@@ -1,6 +1,8 @@
 # 平地・障害物の比較箱ひげ図
 
-ROS 2 Humbleのrosbag2（SQLite .db3）を3本入力して、平地と50 mm・100 mm障害物の格子内高低差を比較します。ROS 2のPython環境は不要です。
+[実験3　平坦路面の加減速走行](script_ex3/README.md)（`flat_05.zip`）と[実験4　タイル路面の一定速直進](script_ex4/README.md)（`tail_05.zip`）は個別に実行できます。[両実験の比較と解析条件](common/README.md)も参照してください。
+
+実験1・2では、ROS 2 Humbleのrosbag2（SQLite .db3）を3本入力して、平地と50 mm・100 mm障害物の格子内高低差を比較します。ROS 2のPython環境は不要です。
 
 平地データの収録条件と解析設定は[Analysis_conditions.md](Analysis_conditions.md)、格子化や集計に使う数式は[how_to_analysis.md](how_to_analysis.md)、実験1の実行手順は[script_ex1/README.md](script_ex1/README.md)を参照してください。
 
@@ -30,7 +32,7 @@ ROS 2 Humbleのrosbag2（SQLite .db3）を3本入力して、平地と50 mm・10
       --obstacle100 /path/to/height_100mm.zip \
       --output ./comparison_results/ex2
 
-### 共通の入出力
+### 実験1・2の共通の入出力
 
 各入力はrosbagのZIP、単一の.db3、またはrosbagディレクトリを指定できます。
 
